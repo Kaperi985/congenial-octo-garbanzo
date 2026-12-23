@@ -1,0 +1,334 @@
+<!--
+  多機能ToDoアプリの画面を作るファイルです。
+  UTF-8で保存してください。
+-->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- スマートフォンでも見やすく表示します -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ToDoリスト</title>
+
+  <!-- 同じフォルダにあるCSSを読み込みます -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- HTMLを読み込んだ後にJavaScriptを実行します -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main class="todo-app">
+    <!-- アプリ上部の画像とタイトルです -->
+    <header class="app-header">
+      <img
+        class="app-image"
+        src="images/sample.png"
+        alt="ToDoリストのイラスト"
+      >
+
+      <div>
+        <p class="header-label">TASK MANAGER</p>
+        <h1>多機能ToDoリスト</h1>
+        <p class="header-message">
+          期限や優先度を設定して、予定を分かりやすく整理できます。
+        </p>
+      </div>
+    </header>
+
+    <!-- ブラウザ通知の設定部分です -->
+    <section class="notification-panel" aria-labelledby="notification-title">
+      <div>
+        <h2 id="notification-title">リマインダー通知</h2>
+        <p id="notification-status">
+          通知の状態を確認しています。
+        </p>
+      </div>
+
+      <button
+        id="notification-button"
+        class="secondary-button"
+        type="button"
+      >
+        通知を許可する
+      </button>
+    </section>
+
+    <!-- 新しいToDoを入力するフォームです -->
+    <section class="section-card" aria-labelledby="add-title">
+      <h2 id="add-title" class="section-title">新しいToDoを追加</h2>
+
+      <form id="todo-form" class="todo-form">
+        <div class="form-field task-field">
+          <label for="todo-input">やること</label>
+          <input
+            id="todo-input"
+            type="text"
+            maxlength="100"
+            autocomplete="off"
+            placeholder="例：数学の課題を提出する"
+            required
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="due-date">期限</label>
+          <input id="due-date" type="date">
+        </div>
+
+        <div class="form-field">
+          <label for="priority">優先度</label>
+          <select id="priority">
+            <option value="medium">中</option>
+            <option value="high">高</option>
+            <option value="low">低</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="category">カテゴリ</label>
+          <input
+            id="category"
+            type="text"
+            maxlength="30"
+            placeholder="例：学校"
+          >
+        </div>
+
+        <!-- 必要なときだけ開いて入力できます -->
+        <details class="advanced-fields">
+          <summary>メモ・タグ・リマインダーを設定</summary>
+
+          <div class="advanced-grid">
+            <div class="form-field full-width">
+              <label for="memo">メモ</label>
+              <textarea
+                id="memo"
+                rows="3"
+                maxlength="500"
+                placeholder="詳しい内容や持ち物など"
+              ></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="tags">タグ</label>
+              <input
+                id="tags"
+                type="text"
+                maxlength="100"
+                placeholder="例：宿題, 重要"
+              >
+              <small>カンマ・空白・読点で区切れます。</small>
+            </div>
+
+            <div class="form-field">
+              <label for="reminder">通知日時</label>
+              <input id="reminder" type="datetime-local">
+              <small>通知はページを開いている間に確認されます。</small>
+            </div>
+          </div>
+        </details>
+
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+
+        <button type="submit" class="primary-button add-button">
+          ＋ ToDoを追加
+        </button>
+      </form>
+    </section>
+
+    <!-- 検索・絞り込み・並べ替えを行う部分です -->
+    <section class="section-card tools-section" aria-labelledby="tools-title">
+      <h2 id="tools-title" class="section-title">検索・表示設定</h2>
+
+      <div class="tools-grid">
+        <div class="form-field search-field">
+          <label for="search-input">検索</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="ToDo・メモ・カテゴリ・タグを検索"
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="filter-select">表示の絞り込み</label>
+          <select id="filter-select">
+            <option value="all">すべて</option>
+            <option value="active">未完了</option>
+            <option value="completed">完了済み</option>
+            <option value="today">今日が期限</option>
+            <option value="overdue">期限切れ</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="category-filter">カテゴリ</label>
+          <select id="category-filter">
+            <option value="all">すべてのカテゴリ</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="sort-select">並び替え</label>
+          <select id="sort-select">
+            <option value="created-desc">新しい順</option>
+            <option value="created-asc">古い順</option>
+            <option value="due-asc">期限が近い順</option>
+            <option value="priority">優先度が高い順</option>
+            <option value="name">名前順</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 件数表示と一括操作です -->
+    <section class="list-header" aria-label="ToDo一覧の操作">
+      <div>
+        <h2 class="section-title">ToDo一覧</h2>
+        <p id="todo-count" class="todo-count" aria-live="polite">
+          残り 0 件（全部で 0 件）
+        </p>
+        <p id="visible-count" class="visible-count">
+          0件を表示中
+        </p>
+      </div>
+
+      <div class="bulk-actions">
+        <button
+          id="complete-all-button"
+          class="secondary-button"
+          type="button"
+        >
+          すべて完了
+        </button>
+
+        <button
+          id="uncomplete-all-button"
+          class="secondary-button"
+          type="button"
+        >
+          すべて未完了
+        </button>
+
+        <button
+          id="delete-completed-button"
+          class="danger-button"
+          type="button"
+        >
+          完了済みを削除
+        </button>
+      </div>
+    </section>
+
+    <!-- JavaScriptでToDo項目を追加する場所です -->
+    <ul id="todo-list" class="todo-list"></ul>
+
+    <!-- ToDoがない場合や検索結果がない場合に表示します -->
+    <section id="empty-message" class="empty-message">
+      <span class="empty-icon" aria-hidden="true">✓</span>
+      <p id="empty-title">まだやることがありません。</p>
+      <small id="empty-description">
+        上の入力欄から最初のToDoを追加してみましょう。
+      </small>
+    </section>
+  </main>
+
+  <!-- ToDoを編集するダイアログです -->
+  <dialog id="edit-dialog" class="edit-dialog">
+    <form id="edit-form" class="edit-form">
+      <div class="dialog-header">
+        <h2>ToDoを編集</h2>
+
+        <button
+          id="dialog-close-button"
+          class="icon-button"
+          type="button"
+          aria-label="編集画面を閉じる"
+        >
+          ×
+        </button>
+      </div>
+
+      <!-- 編集中のToDoのIDを保存します -->
+      <input id="edit-id" type="hidden">
+
+      <div class="form-field full-width">
+        <label for="edit-text">やること</label>
+        <input
+          id="edit-text"
+          type="text"
+          maxlength="100"
+          required
+        >
+      </div>
+
+      <div class="edit-grid">
+        <div class="form-field">
+          <label for="edit-due-date">期限</label>
+          <input id="edit-due-date" type="date">
+        </div>
+
+        <div class="form-field">
+          <label for="edit-priority">優先度</label>
+          <select id="edit-priority">
+            <option value="high">高</option>
+            <option value="medium">中</option>
+            <option value="low">低</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="edit-category">カテゴリ</label>
+          <input
+            id="edit-category"
+            type="text"
+            maxlength="30"
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="edit-tags">タグ</label>
+          <input
+            id="edit-tags"
+            type="text"
+            maxlength="100"
+          >
+        </div>
+
+        <div class="form-field full-width">
+          <label for="edit-reminder">通知日時</label>
+          <input id="edit-reminder" type="datetime-local">
+        </div>
+
+        <div class="form-field full-width">
+          <label for="edit-memo">メモ</label>
+          <textarea
+            id="edit-memo"
+            rows="4"
+            maxlength="500"
+          ></textarea>
+        </div>
+      </div>
+
+      <p id="edit-message" class="form-message" aria-live="polite"></p>
+
+      <div class="dialog-actions">
+        <button
+          id="edit-cancel-button"
+          class="secondary-button"
+          type="button"
+        >
+          キャンセル
+        </button>
+
+        <button class="primary-button" type="submit">
+          変更を保存
+        </button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,765 @@
+/*
+  多機能ToDoアプリの見た目を整えるファイルです。
+  ミントグリーンと水色を中心にした、さわやかなデザインです。
+*/
+
+/* アプリで使う色をまとめて管理します */
+:root {
+  --background-start: #eafaf6;
+  --background-end: #edf7ff;
+  --surface: #ffffff;
+  --surface-soft: #f5fbfa;
+  --main-color: #25a995;
+  --main-dark: #16796e;
+  --main-light: #d9f5ef;
+  --sky-color: #469ed8;
+  --text-color: #213b39;
+  --sub-text: #637a77;
+  --border-color: #cfe6e2;
+  --high-color: #dc5a5a;
+  --medium-color: #dd941e;
+  --low-color: #348fbe;
+  --danger-color: #c94b4b;
+  --shadow: 0 16px 45px rgba(33, 115, 105, 0.13);
+}
+
+/* 幅や高さを計算しやすくします */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 36px 16px;
+  color: var(--text-color);
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(75, 205, 181, 0.18),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 90% 16%,
+      rgba(75, 163, 220, 0.16),
+      transparent 26%
+    ),
+    linear-gradient(
+      145deg,
+      var(--background-start),
+      var(--background-end)
+    );
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+  line-height: 1.6;
+}
+
+/* アプリ全体の枠です */
+.todo-app {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px;
+  border: 1px solid rgba(207, 230, 226, 0.9);
+  border-radius: 28px;
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow);
+}
+
+/* アプリ上部です */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.app-image {
+  display: block;
+  width: 120px;
+  max-width: 100%;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 20px;
+}
+
+.header-label {
+  margin: 0 0 2px;
+  color: var(--main-color);
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.16em;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+  line-height: 1.3;
+}
+
+.header-message {
+  margin: 6px 0 0;
+  color: var(--sub-text);
+}
+
+/* 各機能を囲むカードです */
+.section-card {
+  margin-bottom: 18px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  background-color: var(--surface-soft);
+}
+
+.section-title {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+}
+
+/* ブラウザ通知の案内です */
+.notification-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+  padding: 16px 20px;
+  border: 1px solid #bedde9;
+  border-radius: 18px;
+  background-color: #f0f9ff;
+}
+
+.notification-panel h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.notification-panel p {
+  margin: 3px 0 0;
+  color: var(--sub-text);
+  font-size: 0.88rem;
+}
+
+/* 入力フォームです */
+.todo-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 160px 120px 150px;
+  align-items: end;
+  gap: 13px;
+}
+
+.form-field {
+  min-width: 0;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--main-dark);
+  font-size: 0.86rem;
+  font-weight: bold;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 11px;
+  outline: none;
+  color: var(--text-color);
+  background-color: var(--surface);
+  font: inherit;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.form-field input,
+.form-field select {
+  min-height: 47px;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--main-color);
+  box-shadow: 0 0 0 4px rgba(37, 169, 149, 0.13);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #91a6a3;
+}
+
+.form-field small {
+  display: block;
+  margin-top: 4px;
+  color: var(--sub-text);
+  font-size: 0.75rem;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* メモなどの追加項目です */
+.advanced-fields {
+  grid-column: 1 / -1;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background-color: var(--surface);
+}
+
+.advanced-fields summary {
+  padding: 11px 14px;
+  color: var(--main-dark);
+  font-size: 0.88rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.advanced-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  padding: 4px 14px 14px;
+}
+
+.form-message {
+  grid-column: 1 / -1;
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--danger-color);
+  font-size: 0.84rem;
+}
+
+/* ボタン共通です */
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(70, 158, 216, 0.35);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button {
+  min-height: 42px;
+  padding: 9px 15px;
+  border-radius: 11px;
+  font-weight: bold;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+
+.primary-button {
+  border: 0;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--main-color), var(--sky-color));
+  box-shadow: 0 6px 15px rgba(37, 169, 149, 0.22);
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 19px rgba(37, 169, 149, 0.28);
+}
+
+.secondary-button {
+  border: 1px solid var(--border-color);
+  color: var(--main-dark);
+  background-color: var(--surface);
+}
+
+.secondary-button:hover {
+  background-color: var(--main-light);
+}
+
+.danger-button {
+  border: 1px solid #efc3c3;
+  color: var(--danger-color);
+  background-color: #fff7f7;
+}
+
+.danger-button:hover {
+  background-color: #ffeaea;
+}
+
+.add-button {
+  grid-column: 1 / -1;
+  justify-self: end;
+  min-width: 180px;
+}
+
+/* 検索・絞り込み部分です */
+.tools-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(140px, 1fr));
+  gap: 13px;
+}
+
+/* 一覧上部と一括操作です */
+.list-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 26px 2px 13px;
+}
+
+.list-header .section-title {
+  margin-bottom: 3px;
+}
+
+.todo-count,
+.visible-count {
+  margin: 0;
+}
+.todo-count {
+  color: var(--main-dark);
+  font-weight: bold;
+}
+
+.visible-count {
+  color: var(--sub-text);
+  font-size: 0.84rem;
+}
+
+/* 複数のToDoをまとめて操作するボタンです */
+.bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ToDo一覧です */
+.todo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 17px;
+  border: 1px solid var(--border-color);
+  border-left: 6px solid var(--medium-color);
+  border-radius: 17px;
+  background-color: var(--surface);
+  box-shadow: 0 5px 15px rgba(33, 115, 105, 0.07);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s;
+}
+
+.todo-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 21px rgba(33, 115, 105, 0.11);
+}
+
+/* 優先度によって左側の色を変えます */
+.todo-item.priority-high {
+  border-left-color: var(--high-color);
+}
+
+.todo-item.priority-medium {
+  border-left-color: var(--medium-color);
+}
+
+.todo-item.priority-low {
+  border-left-color: var(--low-color);
+}
+
+/* 期限切れのToDoです */
+.todo-item.overdue {
+  background-color: #fffafa;
+}
+
+/* 完了したToDoです */
+.todo-item.completed {
+  border-left-color: #a9c5c1;
+  background-color: #f7faf9;
+  opacity: 0.72;
+}
+
+.todo-item.completed .todo-title {
+  color: var(--sub-text);
+  text-decoration: line-through;
+}
+
+/* 完了チェックボックスです */
+.todo-checkbox {
+  width: 22px;
+  height: 22px;
+  margin: 3px 0 0;
+  accent-color: var(--main-color);
+  cursor: pointer;
+}
+
+/* ToDoの内容です */
+.todo-content {
+  min-width: 0;
+}
+
+.todo-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.todo-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-color);
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* 優先度や期限を示す小さな表示です */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.priority-badge.high {
+  color: #a83939;
+  background-color: #ffe4e4;
+}
+
+.priority-badge.medium {
+  color: #8c5a06;
+  background-color: #fff0ce;
+}
+
+.priority-badge.low {
+  color: #246c91;
+  background-color: #def2fc;
+}
+
+.status-badge.today {
+  color: #176999;
+  background-color: #dff3ff;
+}
+
+.status-badge.overdue {
+  color: #a83939;
+  background-color: #ffe2e2;
+}
+
+/* 期限やカテゴリなどの情報です */
+.todo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 7px;
+  color: var(--sub-text);
+  font-size: 0.8rem;
+}
+
+.meta-item {
+  overflow-wrap: anywhere;
+}
+
+/* タグの一覧です */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tag {
+  padding: 2px 8px;
+  border: 1px solid #cce5e1;
+  border-radius: 999px;
+  color: var(--main-dark);
+  background-color: #effaf8;
+  font-size: 0.72rem;
+}
+
+/* メモ欄です */
+.todo-memo {
+  margin: 9px 0 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  color: #526966;
+  background-color: #f6faf9;
+  font-size: 0.84rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 編集・削除ボタンです */
+.todo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.edit-button,
+.delete-button {
+  min-width: 62px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: bold;
+}
+
+.edit-button {
+  border: 1px solid var(--border-color);
+  color: var(--main-dark);
+  background-color: #f5fbfa;
+}
+
+.edit-button:hover {
+  background-color: var(--main-light);
+}
+
+.delete-button {
+  border: 1px solid #efcaca;
+  color: var(--danger-color);
+  background-color: #fff8f8;
+}
+
+.delete-button:hover {
+  background-color: #ffeaea;
+}
+
+/* ToDoや検索結果がない場合に表示します */
+.empty-message {
+  padding: 40px 20px;
+  border: 2px dashed var(--border-color);
+  border-radius: 20px;
+  color: var(--sub-text);
+  background-color: var(--surface-soft);
+  text-align: center;
+}
+
+.empty-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 10px;
+  place-items: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--main-color), var(--sky-color));
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.empty-message p {
+  margin: 0;
+  color: var(--text-color);
+  font-weight: bold;
+}
+
+.empty-message small {
+  display: block;
+  margin-top: 5px;
+}
+
+/* 編集用ダイアログです */
+.edit-dialog {
+  width: min(680px, calc(100% - 24px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 20px;
+  color: var(--text-color);
+  background-color: var(--surface);
+  box-shadow: 0 24px 70px rgba(25, 72, 67, 0.28);
+}
+
+.edit-dialog::backdrop {
+  background-color: rgba(24, 55, 52, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.edit-form {
+  padding: 24px;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.icon-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--sub-text);
+  background-color: var(--surface-soft);
+  font-size: 1.4rem;
+}
+
+.icon-button:hover {
+  color: var(--danger-color);
+  background-color: #fff0f0;
+}
+
+.edit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 13px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+/* タブレット向けの調整です */
+@media (max-width: 850px) {
+  .todo-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .task-field {
+    grid-column: 1 / -1;
+  }
+
+  .tools-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-field {
+    grid-column: 1 / -1;
+  }
+}
+
+/* スマートフォン向けの調整です */
+@media (max-width: 620px) {
+  body {
+    padding: 14px 10px;
+  }
+
+  .todo-app {
+    padding: 19px 14px;
+    border-radius: 21px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .notification-panel {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .todo-form,
+  .tools-grid,
+  .advanced-grid,
+  .edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task-field,
+  .search-field,
+  .full-width {
+    grid-column: auto;
+  }
+
+  .add-button {
+    width: 100%;
+    min-width: 0;
+    justify-self: stretch;
+  }
+
+  .list-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .bulk-actions {
+    justify-content: flex-start;
+  }
+
+  .todo-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .todo-actions {
+    grid-column: 2;
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-actions button {
+    width: 100%;
+  }
+}
+
+/* さらに小さな画面で一括操作ボタンを広げます */
+@media (max-width: 420px) {
+  .bulk-actions {
+    flex-direction: column;
+  }
+
+  .bulk-actions button {
+    width: 100%;
+  }
+
+  .todo-meta {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
